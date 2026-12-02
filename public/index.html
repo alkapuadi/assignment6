@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Triviabook</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Triviabook</h1>
+    <p>A small front end for the Triviabook API.</p>
+  </header>
+
+  <main>
+    <!-- Random question + answer checking -->
+    <section id="random-section">
+      <h2>Random Question</h2>
+      <button id="random-btn" type="button">Get a random question</button>
+      <div id="random-question" class="card hidden">
+        <p class="meta" id="random-meta"></p>
+        <p id="random-text"></p>
+        <form id="answer-form">
+          <label for="guess-input">Your answer</label>
+          <input id="guess-input" name="guess" type="text" required>
+          <button type="submit">Check answer</button>
+        </form>
+        <p id="answer-result" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Topic list -->
+    <section id="topics-section">
+      <h2>Topics</h2>
+      <ul id="topic-list"></ul>
+    </section>
+
+    <!-- Topic search -->
+    <section id="search-section">
+      <h2>Search a Topic</h2>
+      <form id="search-form">
+        <label for="search-topic">Topic</label>
+        <input id="search-topic" type="text" required>
+
+        <label for="search-difficulty">Difficulty</label>
+        <select id="search-difficulty">
+          <option value="">Any</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+
+        <label for="search-limit">Limit</label>
+        <input id="search-limit" type="number" min="1">
+
+        <button type="submit">Search</button>
+      </form>
+      <p id="search-error" class="error" aria-live="polite"></p>
+      <ul id="search-results"></ul>
+    </section>
+
+    <!-- Add a question -->
+    <section id="add-section">
+      <h2>Add a Question</h2>
+      <form id="add-form">
+        <label for="add-topic">Topic</label>
+        <input id="add-topic" name="topic" type="text" required>
+
+        <label for="add-question">Question</label>
+        <input id="add-question" name="question" type="text" required>
+
+        <label for="add-answer">Answer</label>
+        <input id="add-answer" name="answer" type="text" required>
+
+        <label for="add-difficulty">Difficulty</label>
+        <select id="add-difficulty" name="difficulty" required>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+
+        <button type="submit">Add question</button>
+      </form>
+      <p id="add-message" aria-live="polite"></p>
+      <ul id="add-results"></ul>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
